@@ -1,0 +1,7 @@
+namespace changelog
+
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let .Some(body) = section("# Changelog\n\n## 1.2.0+20261216.42 (pending merge time - PR #42 [pending commit]: feat: add reports)\n\n- Add reports\n","1.2.0+20261216.42") else { return 2 }
+    std.sys.Stdio.write_out(body)?
+    0
+}
