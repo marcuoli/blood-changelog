@@ -1,0 +1,31 @@
+namespace changelog
+
+/// Select a level-two release heading, preserving its body and nested headings.
+pub fn section(source: str, version: str) -> Option<str> {
+    if version.trim() == "" { return .None }
+    let active = false
+    let body = ""
+    let fence = ""
+    for line in source.replace("\r\n","\n").lines() {
+        let s = line.trim()
+        if fence != "" {
+            if s.starts_with(fence) { fence = "" }
+        } else if s.starts_with("```") || s.starts_with("~~~") {
+            fence = s[0..3].clone()
+        } else if line.starts_with("## ") {
+            if active { break }
+            let key = line[3..line.len()].trim().split(" ")[0].clone()
+            active = key == version || key == "[$version]"
+            continue
+        }
+        if active { body.push(line); body.push("\n") }
+    }
+    if active { return .Some(body.trim()) }
+    .None
+}
+
+test "release selection skips fenced headings" {
+    let doc = "## [2]\r\n~~~\n## 1\n~~~\n## 1\n- yes\n## 0\n- no"
+    assert section(doc,"1") is .Some("- yes")
+    assert section(doc,"10") is .None
+}
