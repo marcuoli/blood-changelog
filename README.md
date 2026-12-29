@@ -1,6 +1,6 @@
 # blood-changelog
 
-Release section lookup for Blood 0.0.25. The import namespace is `changelog`. Licensed under UPL 1.0.
+Release section lookup for Blood 0.0.26. The import namespace is `changelog`. Licensed under UPL 1.0.
 
 ## Usage
 
@@ -16,7 +16,7 @@ This is a maintained Markdown convention, not a full CommonMark parser or releas
 
 ## Reproduce the contract
 
-Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.25).
+Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.26).
 From an isolated checkout run the following commands.
 
 ```sh
